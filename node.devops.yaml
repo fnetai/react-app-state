@@ -4,7 +4,7 @@ targets:
     deploy:
       params:
         name: "@flownet/react-app-state"
-        version: 0.1.6
+        version: 0.1.7
     build:
-      id: 88f65399-c83b-41ca-aa0f-2e2551042a6a
-      ts: 1694968895192
+      id: c1dde20b-a347-4533-b31f-23394cbb445c
+      ts: 1694985756061
