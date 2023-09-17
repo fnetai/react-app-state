@@ -2,5 +2,7 @@ name: react-app-state
 features:
   dependency_auto: false
   multiple: true
-  babel: true
-dependencies: []
+  form: true
+dependencies:
+  - package: react-dom
+    version: ^18.2
