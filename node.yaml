@@ -3,6 +3,8 @@ features:
   dependency_auto: false
   multiple: true
   form: true
-dependencies:
-  - package: react-dom
-    version: ^18.2
+  browsersync:
+    enabled: true
+    options:
+      server: ../
+      startPath: ../test/index.html
