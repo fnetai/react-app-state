@@ -10,7 +10,9 @@ const store = configureStore({
 
 const ReduxProvider = ({ children }) => {
     return (
-        <Provider store={store}>{children}</Provider>
+        <React.Fragment>
+            <Provider store={store}>{children}</Provider>
+        </React.Fragment>
     )
 }
 
