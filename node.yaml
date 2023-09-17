@@ -1,0 +1,6 @@
+name: react-app-state
+features:
+  dependency_auto: false
+  multiple: true
+  babel: true
+dependencies: []

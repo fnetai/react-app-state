@@ -1,0 +1,7 @@
+targets:
+  - name: npm
+    enabled: false
+    deploy:
+      params:
+        name: "@flownet/react-app-state"
+        version: "0.1.0"
