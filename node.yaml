@@ -3,9 +3,5 @@ features:
   dependency_auto: false
   multiple: true
   form: true
-  app_library_enabled: true
+  app_library_enabled: false
   terser: true
-  rollup:
-    cjs:
-      output_exports: named
-  
