@@ -7,3 +7,4 @@ features:
   form: true
   multiple: true
   terser: true
+  cli: false
