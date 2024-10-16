@@ -1,10 +1,8 @@
 name: react-app-state
 
-npm::name: "@flownet/react-app-state"
+ai::name: "@flownet/react-app-state"
 s::repo.url: https://gitlab.com/fnetai/react-app-state.git
 
 features:
   form: true
-  multiple: true
-  terser: true
   cli: false
