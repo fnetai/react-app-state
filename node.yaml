@@ -6,3 +6,6 @@ s::repo.url: https://gitlab.com/fnetai/react-app-state.git
 features:
   form: true
   cli: false
+  app: false
+
+  t::dev::app: true
