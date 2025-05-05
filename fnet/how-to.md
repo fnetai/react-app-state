@@ -15,6 +15,8 @@ The `@fnet/react-app-state` library is designed to provide a flexible and effici
 2. [Basic Usage](#basic-usage)
    - [Setting Up the Provider](#setting-up-the-provider)
    - [Modifying State](#modifying-state)
+     - [Using Action Creators](#using-action-creators)
+     - [Using Shortcut Functions](#using-shortcut-functions)
    - [Selecting State](#selecting-state)
 3. [Selector Utilities](#selector-utilities)
    - [usePathSelector](#usepathselector)
@@ -66,7 +68,9 @@ function App() {
 
 ### Modifying State
 
-Use action creators from `Action` to update the state:
+You can modify state in two ways: using the traditional Redux approach with `Store.dispatch` and `Action` creators, or using the more concise shortcut functions.
+
+#### Using Action Creators
 
 ```jsx
 import React from 'react';
@@ -103,6 +107,84 @@ function MyComponent() {
       <button onClick={handleAdd}>Add Item</button>
       <button onClick={() => handleRemove(123)}>Remove Item</button>
       <button onClick={handleClear}>Clear State</button>
+    </div>
+  );
+}
+```
+
+#### Using Shortcut Functions
+
+For a more concise syntax, you can use the shortcut functions that combine `Store.dispatch` and `Action` creators:
+
+```jsx
+import React from 'react';
+import {
+  updateStore,
+  clearStore,
+  getState,
+  getStateValue
+} from '@fnet/react-app-state';
+
+function MyComponent() {
+  // Update state
+  const handleUpdate = () => {
+    updateStore('user', {
+      name: 'John Doe',
+      email: 'john@example.com'
+    });
+  };
+
+  // Add to state
+  const handleAdd = () => {
+    // Get current items
+    const currentItems = getStateValue('items') || [];
+
+    // Create new item
+    const newItem = { id: Date.now(), name: 'New Item' };
+
+    // Add new item to the array
+    const updatedItems = [...currentItems, newItem];
+
+    // Update the state
+    updateStore('items', updatedItems);
+  };
+
+  // Remove from state
+  const handleRemove = (id) => {
+    // Get current items
+    const currentItems = getStateValue('items') || [];
+
+    // Filter out the item with the given id
+    const updatedItems = currentItems.filter(item => item.id !== id);
+
+    // Update the state
+    updateStore('items', updatedItems);
+  };
+
+  // Clear state
+  const handleClear = () => {
+    clearStore();
+  };
+
+  // Get entire state
+  const handleLogState = () => {
+    console.log(getState());
+  };
+
+  // Get specific value from state
+  const handleGetUser = () => {
+    const user = getStateValue('user');
+    console.log(user);
+  };
+
+  return (
+    <div>
+      <button onClick={handleUpdate}>Update User</button>
+      <button onClick={handleAdd}>Add Item</button>
+      <button onClick={() => handleRemove(123)}>Remove Item</button>
+      <button onClick={handleClear}>Clear State</button>
+      <button onClick={handleLogState}>Log State</button>
+      <button onClick={handleGetUser}>Log User</button>
     </div>
   );
 }

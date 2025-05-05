@@ -62,13 +62,31 @@ const add_to_array = (cached, depth, parent, path, action) => {
 }
 
 const add_to_path = (cached, depth, parent, path, action) => {
+    // Check if we've reached the maximum depth or if we're beyond the path length
+    if (depth >= 20 || depth >= cached.paths.length) {
+        return action.value;
+    }
+
     if (path === '' || path === '[]')
         return add_to_array(cached, depth, parent, path, action);
-    else
-        return {
-            ...parent,
-            [path]: add_to_path(cached, depth + 1, parent[path], cached.paths[depth + 1], action)
+    else {
+        // Check if we're at the last path segment
+        if (depth === cached.paths.length - 1) {
+            return {
+                ...parent,
+                [path]: action.value
+            };
+        } else {
+            // Create a default value based on the next path segment
+            const nextPath = cached.paths[depth + 1];
+            const defaultValue = nextPath === '' || nextPath === '[]' ? [] : {};
+
+            return {
+                ...parent,
+                [path]: add_to_path(cached, depth + 1, parent[path] || defaultValue, nextPath, action)
+            };
         }
+    }
 }
 
 // REMOVE
@@ -85,8 +103,36 @@ const remove_from_array = (cached, depth, parent, path, action) => {
 }
 
 const remove_from_path = (cached, depth, parent, path, action) => {
+    // Check if we've reached the maximum depth or if we're beyond the path length
+    if (depth >= 20 || depth >= cached.paths.length) {
+        return parent;
+    }
+
     if (path === '' || path === '[]')
         return remove_from_array(cached, depth, parent, path, action);
+
+    // Check if parent[path] exists
+    if (parent[path] === undefined || parent[path] === null) {
+        return parent;
+    }
+
+    // Check if we're at the last path segment
+    if (depth === cached.paths.length - 1) {
+        // If it's an array and we have a finder, filter the array
+        if (Array.isArray(parent[path]) && action.finder && action.finder.length > 0) {
+            const finder = action.finder[action.finderIndex + 1];
+            if (finder) {
+                return {
+                    ...parent,
+                    [path]: parent[path].filter(item => !finder(item))
+                };
+            }
+        }
+
+        // Otherwise, remove the property
+        const { [path]: _, ...rest } = parent;
+        return rest;
+    }
 
     return {
         ...parent,

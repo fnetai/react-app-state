@@ -6,7 +6,14 @@ import Store, {
     usePathSelector,
     useDerivedState,
     useMultiSelector,
-    createSelector
+    createSelector,
+    // New shortcut functions
+    updateStore,
+    addToStore,
+    removeFromStore,
+    clearStore,
+    getState,
+    getStateValue
 } from '../src';
 
 // Styles for our test app
@@ -177,37 +184,74 @@ const Test = () => {
         timestamp: 'a.b.c'
     });
 
-    // Test action handlers
+    // Test action handlers using shortcut functions
     const handleUpdateCart = () => {
-        Store.dispatch(Action.update('cart.items', [
+        // Using updateStore instead of Store.dispatch(Action.update())
+        updateStore('cart.items', [
             { id: 1, name: 'Product 1', price: 10, quantity: 5 },
             { id: 2, name: 'Product 2', price: 15, quantity: 3 },
             { id: 3, name: 'Product 3', price: 20, quantity: 2 }
-        ]));
+        ]);
     };
 
     const handleUpdateUser = () => {
-        Store.dispatch(Action.update('user', {
+        // Using updateStore instead of Store.dispatch(Action.update())
+        updateStore('user', {
             name: 'Jane Smith',
             email: 'jane@example.com',
             role: 'Admin'
-        }));
+        });
     };
 
     // Use usePathSelector to get products instead of Store.getState()
     const products = usePathSelector('products', products => products || []);
+
+    // We can also use getStateValue to get current state
+    const getCurrentProducts = () => getStateValue('products') || [];
 
     const handleToggleProduct = (id) => {
         // Update the active status of the product with the given id
         const updatedProducts = products.map(product =>
             product.id === id ? { ...product, active: !product.active } : product
         );
-        // Update the state
-        Store.dispatch(Action.update('products', updatedProducts));
+        // Using updateStore instead of Store.dispatch(Action.update())
+        updateStore('products', updatedProducts);
     };
 
     const handleClearState = () => {
-        Store.dispatch(Action.clear());
+        // Using clearStore instead of Store.dispatch(Action.clear())
+        clearStore();
+    };
+
+    // Example of adding a new product
+    const handleAddProduct = () => {
+        const newProduct = {
+            id: Date.now(),
+            name: `New Product ${Math.floor(Math.random() * 100)}`,
+            price: Math.floor(Math.random() * 50) + 10,
+            active: true
+        };
+
+        // Get current products
+        const currentProducts = [...products];
+
+        // Add new product to the array
+        currentProducts.push(newProduct);
+
+        // Update the products array
+        updateStore('products', currentProducts);
+    };
+
+    // Example of removing a product
+    const handleRemoveProduct = (id) => {
+        // Get current products
+        const currentProducts = [...products];
+
+        // Filter out the product with the given id
+        const updatedProducts = currentProducts.filter(product => product.id !== id);
+
+        // Update the products array
+        updateStore('products', updatedProducts);
     };
 
     return (
@@ -342,6 +386,56 @@ const Test = () => {
                             </div>
                         )) : <p>No inactive products</p>;
                     })()}
+                </div>
+            </div>
+
+            {/* Shortcuts Section */}
+            <div
+                data-puppet-id="shortcuts-section"
+                data-puppet-tags="section shortcuts"
+                style={styles.section}
+            >
+                <h2 style={styles.sectionHeader}>Shortcut Functions</h2>
+                <p style={{marginBottom: '10px'}}>
+                    These buttons use the new shortcut functions instead of Store.dispatch(Action.*)
+                </p>
+                <div style={styles.buttonGroup}>
+                    <Button
+                        data-puppet-id="add-product-button"
+                        data-puppet-tags="button action add"
+                        onClick={handleAddProduct}
+                        variant="info"
+                    >
+                        Add Random Product
+                    </Button>
+                    <Button
+                        data-puppet-id="remove-product-button"
+                        data-puppet-tags="button action remove"
+                        onClick={() => {
+                            // Get first product id
+                            const firstProduct = getCurrentProducts()[0];
+                            if (firstProduct) {
+                                handleRemoveProduct(firstProduct.id);
+                            } else {
+                                alert('No products to remove');
+                            }
+                        }}
+                        variant="warning"
+                    >
+                        Remove First Product
+                    </Button>
+                </div>
+                <div style={{marginTop: '10px'}}>
+                    <p style={{fontStyle: 'italic', fontSize: '14px'}}>
+                        Note: These shortcuts make the code more concise and readable:
+                    </p>
+                    <pre style={{background: '#f5f5f5', padding: '10px', borderRadius: '4px', fontSize: '12px'}}>
+                        {`// Instead of:
+Store.dispatch(Action.update('path', value));
+
+// You can use:
+updateStore('path', value);`}
+                    </pre>
                 </div>
             </div>
 
