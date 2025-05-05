@@ -12,6 +12,57 @@ The project leverages Redux to manage the state of a React application. It provi
 - **State Management Actions**: The utility provides a set of actions (`add`, `remove`, `update`, `clear`) to manage complex state updates through paths.
 - **Context Provider**: Includes a `ReduxProvider` component that wraps the React application, connecting it to the store.
 - **Integration with Redux DevTools**: The store is configured to support Redux DevTools, allowing for easier debugging of state changes.
+- **Selector Utilities**: Provides path-based selector utilities for easily accessing and deriving state.
+
+## Selector Utilities
+
+The library provides several selector utilities to make it easier to access and derive state:
+
+### usePathSelector
+
+Select a value from the state using a dot-notation path:
+
+```jsx
+// Basic usage
+const user = usePathSelector('user.profile');
+
+// With transform function
+const username = usePathSelector('user.name', name => name?.toUpperCase());
+```
+
+### useDerivedState
+
+Compute derived state from a path:
+
+```jsx
+const cartTotal = useDerivedState('cart.items', items =>
+  items?.reduce((sum, item) => sum + (item.price * item.quantity), 0) || 0
+);
+```
+
+### useMultiSelector
+
+Select multiple values from state using a map of paths:
+
+```jsx
+const { products, notifications } = useMultiSelector({
+  products: 'products.list',
+  notifications: 'notifications.unread'
+});
+```
+
+### createSelector
+
+Create a memoized selector function:
+
+```jsx
+const selectActiveProducts = createSelector('products.list',
+  products => products?.filter(p => p.active) || []
+);
+
+// Use with useSelector
+const activeProducts = useSelector(selectActiveProducts);
+```
 
 ## Conclusion
 
