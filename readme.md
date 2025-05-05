@@ -1,69 +1,19 @@
 # @fnet/react-app-state
 
-The **@fnet/react-app-state** is a utility for managing application state in React applications using Redux. It simplifies the process of adding, updating, removing, and clearing state within your application by providing a pre-configured store and a set of actions that can be used to modify the state.
+@fnet/react-app-state is a React utility designed to help manage application state with the use of Redux. This library leverages Redux Toolkit to provide an efficient way of handling application state through various convenient functions and hooks. It simplifies the interaction with the Redux state by providing utilities tailored for complex state selection and manipulation, making it easier for developers to implement state management in their React applications.
 
 ## How It Works
 
-The project leverages Redux to manage the state of a React application. It provides actions for updating, adding to, and removing from the application state. Each action is designed to work with paths in the state, allowing for targeted updates. The store is configured to support Redux DevTools, which can help in tracking changes to the application state during development.
+This library provides functionality to interact and manage application state through Redux in a structured and efficient manner. It introduces custom hooks and methods that simplify the process of selecting, adding, updating, and removing data in the state using dot-notated paths. The provider component from this library wraps the application to give access to the Redux store, making it possible for the rest of the application to read from and write to the state seamlessly.
 
 ## Key Features
 
-- **Pre-Configured Redux Store**: The project includes a ready-to-use Redux store configured with a reducer that handles common state operations.
-- **State Management Actions**: The utility provides a set of actions (`add`, `remove`, `update`, `clear`) to manage complex state updates through paths.
-- **Context Provider**: Includes a `ReduxProvider` component that wraps the React application, connecting it to the store.
-- **Integration with Redux DevTools**: The store is configured to support Redux DevTools, allowing for easier debugging of state changes.
-- **Selector Utilities**: Provides path-based selector utilities for easily accessing and deriving state.
-
-## Selector Utilities
-
-The library provides several selector utilities to make it easier to access and derive state:
-
-### usePathSelector
-
-Select a value from the state using a dot-notation path:
-
-```jsx
-// Basic usage
-const user = usePathSelector('user.profile');
-
-// With transform function
-const username = usePathSelector('user.name', name => name?.toUpperCase());
-```
-
-### useDerivedState
-
-Compute derived state from a path:
-
-```jsx
-const cartTotal = useDerivedState('cart.items', items =>
-  items?.reduce((sum, item) => sum + (item.price * item.quantity), 0) || 0
-);
-```
-
-### useMultiSelector
-
-Select multiple values from state using a map of paths:
-
-```jsx
-const { products, notifications } = useMultiSelector({
-  products: 'products.list',
-  notifications: 'notifications.unread'
-});
-```
-
-### createSelector
-
-Create a memoized selector function:
-
-```jsx
-const selectActiveProducts = createSelector('products.list',
-  products => products?.filter(p => p.active) || []
-);
-
-// Use with useSelector
-const activeProducts = useSelector(selectActiveProducts);
-```
+- **ReduxProvider**: A wrapper component that connects the React application to the Redux store, enabling state management throughout the app.
+- **path-based selection**: Use dot-notation paths to select and manipulate nested data structures easily, enabling more precise state operations.
+- **Derived State Hooks**: Create hooks to compute and memoize derived state, optimizing performance by reducing unnecessary renders.
+- **Selector Utilities**: Various utilities for creating selectors including path selectors and custom selector functions for more complex logic.
+- **Action Creators**: Predefined actions such as add, update, remove, and clear, allowing for effortless manipulation of state data, especially within nested structures.
 
 ## Conclusion
 
-@fnet/react-app-state is a practical tool designed to simplify state management in React applications by leveraging Redux. Its pre-configured store and easy-to-use actions make it easier for developers to manage state changes effectively without the need for extensive setup. This can be particularly useful for developers looking for a straightforward solution to handle application state in a structured manner.
+@fnet/react-app-state provides a structured and simplified way to work with Redux in React applications, making state management more accessible and efficient. With its emphasis on path-based state manipulation and selection, it offers powerful tools for developers looking to manage complex state structures without the overhead of traditional Redux implementations.
