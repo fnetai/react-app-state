@@ -1,19 +1,32 @@
 # @fnet/react-app-state
 
-@fnet/react-app-state is a React utility designed to help manage application state with the use of Redux. This library leverages Redux Toolkit to provide an efficient way of handling application state through various convenient functions and hooks. It simplifies the interaction with the Redux state by providing utilities tailored for complex state selection and manipulation, making it easier for developers to implement state management in their React applications.
+The state of an application for React: one store, read and written by paths, and components
+that are drawn again only when the part they read has changed.
 
-## How It Works
+```jsx
+import { useSelector, usePathSelector, updateStore, addToStore } from '@fnet/react-app-state';
 
-This library provides functionality to interact and manage application state through Redux in a structured and efficient manner. It introduces custom hooks and methods that simplify the process of selecting, adding, updating, and removing data in the state using dot-notated paths. The provider component from this library wraps the application to give access to the Redux store, making it possible for the rest of the application to read from and write to the state seamlessly.
+function Cart() {
+  const items = usePathSelector('cart.items') || [];
+  const total = useSelector(state => state.default.cart?.total);
+  return <p>{items.length} items, {total}</p>;
+}
 
-## Key Features
+updateStore('cart.total', 10);
+addToStore('cart.items.[]', { id: 1, name: 'Tea' });
+updateStore('cart.items.[].name', 'Green tea', item => item.id === 1);
+```
 
-- **ReduxProvider**: A wrapper component that connects the React application to the Redux store, enabling state management throughout the app.
-- **path-based selection**: Use dot-notation paths to select and manipulate nested data structures easily, enabling more precise state operations.
-- **Derived State Hooks**: Create hooks to compute and memoize derived state, optimizing performance by reducing unnecessary renders.
-- **Selector Utilities**: Various utilities for creating selectors including path selectors and custom selector functions for more complex logic.
-- **Action Creators**: Predefined actions such as add, update, remove, and clear, allowing for effortless manipulation of state data, especially within nested structures.
+The store itself is [`@fnet/app-state`](https://github.com/fnetai/app-state), which has no
+dependency and knows no framework. This package is its binding for React: the hooks, a
+`Provider` for a store of its own, and the names the earlier releases had.
 
-## Conclusion
+- **Paths, not actions.** `updateStore('user.name', 'Ada')`. `[]` stands for the items of an
+  array, and a finder says which.
+- **Only what changed is drawn.** A write copies only the way to the change, so a component
+  that reads `user` is not drawn when `cart` changes.
+- **No Provider needed.** The hooks read the store of the application by themselves. A
+  `Provider` is for a part of the page that needs a store of its own.
 
-@fnet/react-app-state provides a structured and simplified way to work with Redux in React applications, making state management more accessible and efficient. With its emphasis on path-based state manipulation and selection, it offers powerful tools for developers looking to manage complex state structures without the overhead of traditional Redux implementations.
+The reference, with every hook and case:
+[.justai/expert/reference/react-app-state.md](https://github.com/fnetai/react-app-state/blob/main/.justai/expert/reference/react-app-state.md).
