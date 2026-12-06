@@ -8,3 +8,28 @@ features:
   app: false
 
   t::dev::app: true
+
+dependencies:
+  # The store itself. With the tag `local` (fnode build --ftag local) the build takes the
+  # node from the folder beside this one, as it was built there, and not from the registry.
+  - package: "@fnet/app-state"
+    version: "^0.1"
+    t::local::version: "file:../../../fnet/app-state/.workspace"
+
+  # For the tests only: a DOM to draw into.
+  - package: jsdom
+    version: "^26"
+    dev: true
+
+commands:
+  test:
+    description: Run the tests on the built package, in a DOM (build first)
+    usage: frun test
+    steps:
+      - node --test tests/*.test.mjs
+
+  deploy:
+    description: Publish the package to the registry
+    usage: frun deploy
+    steps:
+      - fnode deploy

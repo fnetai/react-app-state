@@ -1,7 +1,9 @@
-export * from "./state/provider";
-export * from "./state/empty";
-export * from "./state/selectors";
-export * from "./state/shortcuts";
+export * from "./context";
+export * from "./store";
+export * from "./use-selector";
+export * from "./empty";
+export * from "./selectors";
+export * from "./shortcuts";
 
-export { default as Action } from "./state";
-export {Store as default} from "./state/provider";
+export { default as Action } from "./actions";
+export { Store as default } from "./store";
