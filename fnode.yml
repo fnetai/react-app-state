@@ -1,7 +1,7 @@
 name: react-app-state
 
 ai::name: "@fnet/react-app-state"
-s::repo.url: https://gitlab.com/fnetai/react-app-state.git
+s::repo.url: https://github.com/fnetai/react-app-state.git
 
 features:
   cli: false
