@@ -263,5 +263,5 @@ as before.
 ## Tests
 
 `fnode build`, then `frun test`: `tests/binding.test.mjs` runs on the built package
-(`.workspace/dist`), with React and a DOM (jsdom) from the same folder, so the package and
+(in the workspace of the project, where `frun test` runs them), with React and a DOM (jsdom) from the same folder, so the package and
 the tests share one React.
