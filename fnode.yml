@@ -4,6 +4,7 @@ ai::name: "@fnet/react-app-state"
 s::repo.url: https://github.com/fnetai/react-app-state.git
 
 features:
+  s::runtime.type: bun
   cli: false
   app: false
 
