@@ -15,7 +15,7 @@ dependencies:
   # node from the folder beside this one, as it was built there, and not from the registry.
   - package: "@fnet/app-state"
     version: "^0.1"
-    t::local::version: "file:../../../fnet/app-state/.workspace"
+    t::local::version: "file:../../../../fnet/app-state/.workspace/bun"
 
   # For the tests only: a DOM to draw into.
   - package: jsdom
@@ -27,7 +27,7 @@ commands:
     description: Run the tests on the built package, in a DOM (build first)
     usage: frun test
     steps:
-      - fnode node --test ../tests/*.test.mjs
+      - fnode bun test ../../tests
 
   deploy:
     description: Publish the package to the registry
